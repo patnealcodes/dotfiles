@@ -9,7 +9,9 @@ configs/zed/prompts
 # Pi local runtime state
 configs/.pi/agent/*
 !configs/.pi/agent/AGENTS.md
+!configs/.pi/agent/extensions/
 configs/.pi/agent/*/*
+!configs/.pi/agent/extensions/model-bar.ts
 configs/.pi/pi-acp
 configs/.pi/todos/*
 

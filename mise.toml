@@ -1,2 +1,28 @@
 [tools]
 node = "26.13.0"
+
+[tasks.pi-claude-cli]
+description = "Install the pi-claude-cli package into your personal Pi config"
+run = '''
+set -eu
+
+for tool in pi claude; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    printf 'Required command not found: %s. Install it and make sure it is on PATH.\n' "$tool" >&2
+    exit 1
+  fi
+done
+
+source='git:github.com/dmmulroy/pi-claude-cli'
+packages=$(pi list)
+if printf '%s\n' "$packages" | awk -v source="$source" '
+  /^User packages:$/ { personal = 1; next }
+  /^[^[:space:]]/ { personal = 0 }
+  personal && ($0 == "  " source || index($0, "  " source "@") == 1) { found = 1 }
+  END { exit !found }
+'; then
+  printf 'pi-claude-cli is already configured for this user.\n'
+else
+  pi install "$source"
+fi
+'''
