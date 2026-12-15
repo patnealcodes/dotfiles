@@ -1,0 +1,45 @@
+#!/bin/bash
+# Report activity from inside the Rex pane that displays the job or its log.
+report() {
+  if [[ -n ${REX_BLOCK:-} && -t 2 ]]; then
+    printf '\033]7501;id=claude-task:state=%s\007' "$1" >&2
+  fi
+}
+
+case ${1:-} in
+  run)
+    shift
+    if (( $# == 0 )); then echo 'Usage: rex-task run COMMAND [ARG...]' >&2; exit 2; fi
+    interrupted=false
+    trap 'interrupted=true' INT
+    report working
+    "$@"
+    result=$?
+    if [[ $interrupted == true || $result == 130 ]]; then
+      report idle
+    elif (( result == 0 )); then
+      report done
+    else
+      report error
+    fi
+    exit "$result"
+    ;;
+  view)
+    if [[ $# != 2 || ! -f $2 || ! -r $2 ]]; then
+      echo 'Usage: rex-task view PATH (must be a readable task output file)' >&2
+      exit 2
+    fi
+    # Only the task owner knows its state. Accept status words, never commands.
+    tail -n 100 -f -- "$2" &
+    follower=$!
+    trap 'kill "$follower" 2>/dev/null; wait "$follower" 2>/dev/null || :' EXIT
+    trap 'exit 0' HUP INT TERM
+    while IFS= read -r state; do
+      case $state in
+        working|blocked|done|error|idle) report "$state" ;;
+        *) echo 'Expected task state: working, blocked, done, error, or idle.' >&2 ;;
+      esac
+    done
+    ;;
+  *) echo 'Usage: rex-task run COMMAND [ARG...] | view PATH' >&2; exit 2 ;;
+esac
