@@ -5,4 +5,4 @@ _.python.venv = { path = ".venv", create = true }
 idiomatic_version_file_enable_tools = ["node"]
 
 [tools]
-node = "24"
+node = "26"

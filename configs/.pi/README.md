@@ -10,7 +10,7 @@ This package currently tracks a small, selected subset of the reference `.temp-s
 - `agent/cloak.json` — patterns consumed by the local `pi-cloak` extension to mask secrets in read-tool output.
 - `agent/extensions/answer.ts` — `/answer` command and `Ctrl+.` shortcut for answering extracted assistant questions.
 - `agent/extensions/git-interceptor.ts` — prevents git editor hangs and blocks `--no-verify`.
-- `agent/extensions/model-bar.ts` — shows the active provider and model above the prompt.
+- `agent/extensions/model-bar.ts` — colors the built-in footer by model provider.
 - `agent/extensions/pi-cloak/index.ts` — read-output secret masking extension.
 - `agent/extensions/whimsical.ts` — playful working-status messages.
 - `agent/themes/catppuccin-macchiato.json` — custom TUI theme.
@@ -50,7 +50,7 @@ Add `.pi/settings.json` in the directory where you start Pi for the project. For
 
 Start a new Pi session there and approve the project settings when prompted. Use `pi --list-models` to find exact provider and model IDs. Resuming an existing session restores its saved model when available. If you also set `enabledModels` or pass `--models`, Pi starts new sessions on the first matching scoped model instead.
 
-The bar above Pi’s prompt shows the active `provider/model` and updates when you switch with `/model` or cycle with `Ctrl+P`. It uses the terminal’s background color for the text. The bar and its right-side symbol identify the provider: orange `✷` for Anthropic and `pi-claude-cli`, gray `◎` for OpenAI and Codex, blue `✦` for Google, and purple `⇄` for OpenRouter. Other providers get the Pi theme’s accent and `◇`. The icons span two rows in panes at least 40 columns wide and use compact Unicode symbols in narrower panes. No extra font or Rex assets are needed. Run `/reload` in an open Pi session to load the bar.
+Pi colors the entire footer by provider and updates it when you switch models with `/model` or `Ctrl+P`. The color and symbol identify the provider: orange `✷` for Anthropic and `pi-claude-cli`, gray `◎` for OpenAI and Codex, blue `✦` for Google, and purple `⇄` for OpenRouter. Other providers use the theme’s accent and `◇`. When space is tight, token and cache totals disappear first, then cost and context usage. The model name takes priority over the thinking level, and the background color stays visible even if the name is truncated. `!` and `!!` mark Pi’s context warning and error levels.
 
 ## Dependency workspace
 
