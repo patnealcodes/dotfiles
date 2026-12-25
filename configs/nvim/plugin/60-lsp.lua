@@ -61,6 +61,18 @@ vim.diagnostic.config({
 
 local capabilities = require("blink.cmp").get_lsp_capabilities()
 
+local blood = vim.fn.executable("blood") == 1 and "blood" or vim.fn.expand("~/.blood/bin/blood")
+if vim.fn.executable(blood) == 1 then
+  vim.lsp.config("blood", {
+    cmd = { blood, "lsp" },
+    filetypes = { "blood" },
+    root_markers = { "workspace.blood", "package.blood", ".git" },
+    workspace_required = true,
+    capabilities = capabilities,
+  })
+  vim.lsp.enable("blood")
+end
+
 local servers = {
   lua_ls = {
     settings = {

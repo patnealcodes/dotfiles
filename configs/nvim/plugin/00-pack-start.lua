@@ -37,6 +37,13 @@ end
 
 vim.pack.add(plugins)
 
+vim.pack.add({ "https://github.com/anomalyco/blood" }, {
+  load = function(plugin)
+    vim.opt.runtimepath:prepend(plugin.path .. "/editors/nvim")
+    vim.cmd.runtime("ftdetect/blood.lua")
+  end,
+})
+
 vim.pack.add({
   { src = "https://github.com/folke/persistence.nvim", name = "persistence" },
   { src = "https://github.com/ThePrimeagen/harpoon",   name = "harpoon",    version = "harpoon2" },
